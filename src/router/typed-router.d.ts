@@ -20,9 +20,9 @@ import type {
 
 declare module 'vue-router' {
   interface TypesConfig {
-    ParamParsers:
-      | never
+    _ParamParsers: {}
     RouteNamedMap: import('vue-router/auto-routes').RouteNamedMap
+    _RouteFileInfoMap: import('vue-router/auto-routes')._RouteFileInfoMap
   }
 }
 
@@ -36,12 +36,12 @@ declare module 'vue-router/auto-routes' {
       '/',
       Record<never, never>,
       Record<never, never>,
-      | '//(index)'
+      | '//Main'
       | '//second'
     >,
-    '//(index)': RouteRecordInfo<
-      '//(index)',
-      '/',
+    '//Main': RouteRecordInfo<
+      '//Main',
+      '/Main',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -76,15 +76,19 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
-        | '//(index)'
+        | '//Main'
         | '//second'
       views:
         | 'default'
+      pathParamNames:
+        | never
     }
-    'src/pages/index/(index).vue': {
+    'src/pages/index/Main.vue': {
       routes:
-        | '//(index)'
+        | '//Main'
       views:
+        | never
+      pathParamNames:
         | never
     }
     'src/pages/index/second.vue': {
@@ -92,12 +96,16 @@ declare module 'vue-router/auto-routes' {
         | '//second'
       views:
         | never
+      pathParamNames:
+        | never
     }
     'src/pages/[...path].vue': {
       routes:
         | '/[...path]'
       views:
         | never
+      pathParamNames:
+        | 'path'
     }
   }
 
