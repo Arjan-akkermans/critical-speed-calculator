@@ -1,0 +1,1 @@
+import{l as e,p as t,w as n}from"./vue.runtime.esm-bundler-hfVG9nO9.js";import{t as r}from"./Main-606eTuSs.js";var i=t({__name:`index`,setup(t){return(t,i)=>(n(),e(r))}});export{i as default};
