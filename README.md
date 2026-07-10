@@ -16,8 +16,9 @@ quasar dev
 ### Build the app for production
 
 ```bash
-quasar build
+npm run deploy
 ```
 
 ### Customize the configuration
+
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-file).
